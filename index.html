@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pure Plastic – PET Bottles & Preforms | Hyderabad, Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2a7fa5;--blue-dark:#1a5f7a;--blue-xdark:#0d3d52;
+  --blue-mid:#3a9dc7;--blue-light:#d6edf5;--blue-pale:#eef6fb;
+  --green:#4caf7d;--green-dark:#3a9a68;--green-light:#d4f0e0;
+  --gray:#1e2a32;--gray-mid:#5a6a74;--off:#f3f7fa;--white:#fff;
+  --wa:#25D366;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:var(--gray);overflow-x:hidden}
+
+/* offset all anchor targets so fixed nav doesn't cover the section title */
+section[id],div[id]{scroll-margin-top:72px}
+
+/* ── LOGO ── */
+.logo-mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-text-wrap{display:flex;flex-direction:column;line-height:1.05}
+.logo-the,.logo-pure{font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:800;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+.logo-plastic{font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.1em;color:var(--gray);text-transform:uppercase}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 3rem;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(14px);
+  border-bottom:1.5px solid var(--blue-light);
+  box-shadow:0 2px 20px rgba(42,127,165,.07);
+}
+nav ul{display:flex;gap:2rem;list-style:none}
+nav ul a{
+  text-decoration:none;font-size:.75rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gray);transition:color .2s
+}
+nav ul a:hover{color:var(--blue)}
+.nav-wa{
+  display:flex;align-items:center;gap:.45rem;
+  background:var(--wa);color:#fff;
+  padding:.48rem 1.1rem;border-radius:3px;
+  font-size:.75rem;font-weight:700;letter-spacing:.06em;
+  text-decoration:none;transition:filter .2s
+}
+.nav-wa:hover{filter:brightness(1.08)}
+.nav-wa svg{width:16px;height:16px;fill:#fff;flex-shrink:0}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;padding:6rem 3rem 4rem;
+  position:relative;overflow:hidden;background:var(--white);
+}
+.hero::after{
+  content:'';position:absolute;top:0;right:0;
+  width:52%;height:100%;background:var(--blue-xdark);
+  clip-path:polygon(14% 0%,100% 0%,100% 100%,0% 100%);z-index:0;
+}
+.hero-text{position:relative;z-index:1}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--blue);background:var(--blue-pale);
+  border:1px solid var(--blue-light);
+  padding:.26rem .75rem;border-radius:2px;margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.8rem,8.5vw,7rem);
+  line-height:.92;letter-spacing:-.01em;margin-bottom:1.5rem;font-weight:800;
+}
+.hero h1 .t1{color:var(--blue);display:block}
+.hero h1 .t2{color:var(--blue-dark);display:block}
+.hero h1 .t3{color:var(--gray);display:block}
+.hero-sub{font-size:1rem;line-height:1.85;color:var(--gray-mid);max-width:420px;margin-bottom:2.4rem;font-weight:400}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--blue);color:#fff;
+  padding:.8rem 1.8rem;border:none;border-radius:3px;
+  font-size:.85rem;font-weight:600;letter-spacing:.04em;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:background .2s,transform .15s
+}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--wa);color:#fff;
+  padding:.8rem 1.8rem;border-radius:3px;
+  font-size:.85rem;font-weight:600;letter-spacing:.04em;
+  text-decoration:none;transition:filter .2s
+}
+.btn-wa:hover{filter:brightness(1.1)}
+.btn-wa svg{width:18px;height:18px;fill:#fff}
+
+/* hero bottles */
+.hero-visual{
+  position:relative;z-index:1;
+  display:flex;align-items:flex-end;justify-content:center;gap:1.8rem;
+  padding-bottom:2rem;
+}
+.hbottle{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.hbottle:nth-child(1){animation:hfloat 3.2s ease-in-out infinite}
+.hbottle:nth-child(2){animation:hfloat 3s ease-in-out infinite .4s;margin-bottom:20px}
+.hbottle:nth-child(3){animation:hfloat 3.5s ease-in-out infinite .8s}
+@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hbottle-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:.52rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);text-align:center
+}
+
+/* ── STATS ── */
+.stats{
+  background:var(--blue-xdark);
+  display:grid;grid-template-columns:repeat(4,1fr);padding:2.5rem 3rem;
+}
+.stat{text-align:center;border-right:1px solid rgba(255,255,255,.1);padding:.5rem 1rem}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:800;color:var(--green);display:block;line-height:1}
+.stat-lbl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.4rem;display:block;font-weight:500}
+
+/* ── SECTION UTILS ── */
+.sec{padding:6rem 3rem}
+.sec-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--blue);display:block;margin-bottom:.6rem
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;
+  letter-spacing:-.01em;color:var(--gray);line-height:1.05
+}
+.sec-title span{color:var(--blue)}
+
+/* ── QUALITY SECTION ── */
+.quality-sec{background:var(--white);padding:6rem 3rem}
+.quality-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+
+.quality-text h3{
+  font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;
+  color:var(--blue-dark);margin-bottom:1rem;
+}
+.quality-text p{
+  font-size:.97rem;line-height:1.9;color:var(--gray-mid);font-weight:400;margin-bottom:1rem
+}
+.quality-text p strong{color:var(--blue-dark);font-weight:600}
+
+.quality-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.qbadge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--blue-pale);border:1px solid var(--blue-light);
+  color:var(--blue-dark);font-size:.72rem;font-weight:600;letter-spacing:.04em;
+  padding:.32rem .85rem;border-radius:20px
+}
+.qbadge.green{background:var(--green-light);border-color:#b2dfcc;color:var(--green-dark)}
+
+.quality-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.qpillar{
+  background:var(--off);border-radius:8px;
+  border-left:4px solid var(--blue);
+  padding:1.4rem 1.5rem;transition:transform .2s;
+}
+.qpillar:hover{transform:translateY(-3px)}
+.qpillar.eco{border-left-color:var(--green)}
+.qpillar.prec{border-left-color:var(--blue-mid)}
+.qpillar.bulk{border-left-color:#f5a623}
+.qpillar.cert{border-left-color:#8e44ad}
+
+.qpillar-icon{font-size:1.5rem;margin-bottom:.6rem}
+.qpillar h4{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:700;
+  color:var(--gray);margin-bottom:.45rem;
+}
+.qpillar p{font-size:.82rem;line-height:1.75;color:var(--gray-mid);font-weight:400}
+
+/* ── ECOSYSTEM SECTION ── */
+.ecosystem-sec{background:var(--off);padding:6rem 3rem}
+.eco-intro{max-width:700px;margin-bottom:3.5rem}
+.eco-intro p{font-size:1rem;line-height:1.9;color:var(--gray-mid);font-weight:400;margin-top:.8rem}
+
+.eco-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:center}
+.eco-node{
+  text-align:center;padding:1.6rem .8rem;
+  background:var(--white);border:1.5px solid var(--blue-light);
+  border-radius:8px;position:relative;transition:transform .2s;
+}
+.eco-node:hover{transform:translateY(-4px)}
+.eco-node.center-node{background:var(--blue-xdark);border-color:var(--blue-xdark)}
+.eco-node.center-node .eco-icon{background:rgba(76,175,125,.18)}
+.eco-node.center-node .eco-label{color:#fff}
+.eco-node.center-node .eco-desc{color:rgba(255,255,255,.55)}
+.eco-arrow{display:flex;align-items:center;justify-content:center;color:var(--blue-light);padding:0 .3rem;font-size:1.4rem}
+.eco-icon{
+  width:46px;height:46px;background:var(--blue-pale);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin:0 auto .8rem
+}
+.eco-label{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;font-weight:700;
+  color:var(--blue-dark);letter-spacing:.02em;margin-bottom:.35rem
+}
+.eco-desc{font-size:.72rem;line-height:1.55;color:var(--gray-mid);font-weight:400}
+
+/* ── ECO-FRIENDLY STRIP ── */
+.eco-strip{
+  background:var(--blue-xdark);
+  padding:4rem 3rem;margin-top:3.5rem;border-radius:10px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;
+}
+.eco-pill{text-align:center;padding:0 .5rem}
+.eco-pill-icon{font-size:2rem;margin-bottom:.6rem}
+.eco-pill h4{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:700;
+  color:var(--green);margin-bottom:.4rem;letter-spacing:.02em
+}
+.eco-pill p{font-size:.8rem;line-height:1.65;color:rgba(255,255,255,.6);font-weight:400}
+
+/* ── PRODUCTS ── */
+.products{background:var(--white);padding:6rem 3rem}
+.prod-intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;gap:2rem;flex-wrap:wrap}
+.prod-intro p{max-width:430px;font-size:.95rem;line-height:1.8;color:var(--gray-mid);font-weight:400}
+
+.tab-bar{display:flex;margin-bottom:2.5rem;border:1.5px solid var(--blue-light);border-radius:5px;overflow:hidden;width:fit-content}
+.tab{
+  padding:.6rem 1.5rem;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;background:var(--white);color:var(--gray-mid);border:none;
+  transition:background .2s,color .2s;border-right:1.5px solid var(--blue-light)
+}
+.tab:last-child{border-right:none}
+.tab.active{background:var(--blue-xdark);color:#fff}
+.tab-content{display:none}.tab-content.active{display:block}
+
+.preform-sections{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.pf-group{background:var(--off);border-radius:8px;border:1.5px solid var(--blue-light);overflow:hidden}
+.pf-group-hd{
+  background:var(--blue-xdark);color:#fff;padding:.9rem 1.4rem;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.7rem
+}
+.pf-group-hd .badge{
+  background:var(--green);color:#fff;
+  font-size:.6rem;padding:.18rem .5rem;border-radius:2px;letter-spacing:.08em;font-weight:700
+}
+.pf-table{width:100%;border-collapse:collapse}
+.pf-table th{
+  background:var(--blue-pale);padding:.6rem 1rem;
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--blue-dark);text-align:left;border-bottom:1.5px solid var(--blue-light)
+}
+.pf-table td{padding:.65rem 1rem;font-size:.87rem;color:var(--gray);border-bottom:1px solid #e8eef2;font-weight:400}
+.pf-table tr:last-child td{border-bottom:none}
+.pf-table tr:hover td{background:var(--blue-pale)}
+.pf-tag{display:inline-block;font-size:.58rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.12rem .4rem;border-radius:2px;font-weight:500}
+.pf-tag.short{background:#fff3e0;color:#b34700}
+.pf-tag.full{background:#e8f5e9;color:#2a6e32}
+
+.bottle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.bottle-card{
+  background:var(--off);border-radius:8px;
+  border:1.5px solid var(--blue-light);
+  padding:2rem 1.5rem;text-align:center;
+  transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden
+}
+.bottle-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--green));opacity:0;transition:opacity .25s
+}
+.bottle-card:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(42,127,165,.12);border-color:var(--blue-mid)}
+.bottle-card:hover::before{opacity:1}
+.bottle-vol{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:800;color:var(--blue-dark);line-height:1;margin-bottom:.3rem}
+.bottle-unit{font-size:.78rem;color:var(--gray-mid);margin-bottom:1.2rem;font-weight:500}
+.bottle-types{display:flex;flex-direction:column;gap:.4rem}
+.btype{display:flex;align-items:center;gap:.4rem;justify-content:center;font-size:.78rem;color:var(--gray-mid);font-weight:500}
+.btype::before{content:'✓';color:var(--green);font-weight:800;font-size:.85rem}
+
+.custom-banner{
+  margin-top:2.5rem;background:var(--blue-xdark);
+  border-radius:8px;padding:2.5rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap
+}
+.custom-banner h3{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.custom-banner p{color:rgba(255,255,255,.65);font-size:.9rem;font-weight:400;max-width:400px;line-height:1.7}
+
+/* ── WHY US ── */
+.why{background:var(--blue-xdark);padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.why .sec-title{color:#fff}
+.why .sec-tag{color:var(--green)}
+.why-body{font-size:.97rem;line-height:1.9;color:rgba(255,255,255,.65);margin-top:1.2rem;font-weight:400}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.why-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:1.6rem;transition:background .2s,border-color .2s,transform .2s
+}
+.why-card:hover{background:rgba(255,255,255,.1);border-color:rgba(76,175,125,.3);transform:translateY(-3px)}
+.why-ico{font-size:1.6rem;margin-bottom:.8rem}
+.why-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:700;color:var(--green);margin-bottom:.5rem;letter-spacing:.01em}
+.why-card p{font-size:.82rem;line-height:1.78;color:rgba(255,255,255,.58);font-weight:400}
+
+/* ── PROCESS ── */
+.process{background:var(--white);padding:6rem 3rem}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:2rem;left:12.5%;right:12.5%;height:1px;background:var(--blue-light);z-index:0}
+.step{text-align:center;padding:0 1.5rem;position:relative;z-index:1}
+.step-n{
+  width:4rem;height:4rem;background:var(--blue-xdark);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;
+  color:var(--green);margin:0 auto 1.4rem;border:3px solid var(--white)
+}
+.step h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:700;color:var(--blue-dark);margin-bottom:.5rem;letter-spacing:.01em}
+.step p{font-size:.82rem;line-height:1.75;color:var(--gray-mid);font-weight:400}
+
+/* ── CONTACT ── */
+.contact-sec{padding:6rem 3rem;background:var(--off);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.contact-sec .sec-title{margin-bottom:1.2rem}
+.contact-sec>div:first-child>p{font-size:.97rem;line-height:1.85;color:var(--gray-mid);font-weight:400;margin-bottom:2rem}
+.info-row{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-top:1px solid rgba(42,127,165,.1)}
+.info-row:last-child{border-bottom:1px solid rgba(42,127,165,.1)}
+.info-ico{width:40px;height:40px;background:var(--blue-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.info-row strong{display:block;font-size:.85rem;color:var(--blue-dark);font-weight:700}
+.info-row span{font-size:.82rem;color:var(--gray-mid);font-weight:400}
+
+/* WA BOX — number hidden behind WA icon */
+.wa-box{
+  background:var(--white);border-radius:12px;
+  border:2px solid rgba(37,211,102,.25);
+  padding:3rem;text-align:center;
+  box-shadow:0 4px 40px rgba(37,211,102,.08)
+}
+.wa-box h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--gray);margin-bottom:.5rem}
+.wa-box>p{font-size:.93rem;color:var(--gray-mid);font-weight:400;margin-bottom:2rem;line-height:1.75}
+
+/* The WA icon that hides/shows number */
+.wa-icon-wrap{
+  position:relative;display:inline-flex;flex-direction:column;align-items:center;
+  gap:.8rem;margin-bottom:1.8rem;cursor:default;
+}
+.wa-icon-circle{
+  width:72px;height:72px;background:var(--wa);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.35);
+  transition:transform .2s;cursor:pointer;
+}
+.wa-icon-circle:hover{transform:scale(1.08)}
+.wa-icon-circle svg{width:36px;height:36px;fill:#fff}
+
+.wa-num-reveal{
+  font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:500;
+  color:var(--blue-dark);letter-spacing:.06em;
+  background:var(--blue-pale);border:1px solid var(--blue-light);
+  padding:.4rem 1.2rem;border-radius:4px;
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .3s,transform .3s;
+  pointer-events:none;
+}
+.wa-icon-wrap:hover .wa-num-reveal{
+  opacity:1;transform:translateY(0);pointer-events:auto;
+}
+.wa-hint{font-size:.72rem;color:#bbb;font-style:italic;margin-bottom:1.6rem}
+
+.btn-wa-big{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:var(--wa);color:#fff;
+  padding:1rem 2.5rem;border-radius:5px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  text-decoration:none;transition:filter .2s,transform .15s
+}
+.btn-wa-big:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-wa-big svg{width:22px;height:22px;fill:#fff}
+
+/* ── FOOTER ── */
+footer{
+  background:#071e2b;color:rgba(255,255,255,.4);
+  padding:2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem
+}
+.footer-logo .logo-the,.footer-logo .logo-pure{color:rgba(255,255,255,.75)}
+.footer-logo .logo-plastic{color:rgba(255,255,255,.45)}
+footer p{font-size:.75rem;letter-spacing:.04em}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding:6.5rem 1.5rem 3rem}.hero::after{display:none}.hero-visual{display:none}
+  .stats{grid-template-columns:repeat(2,1fr);padding:2rem 1.5rem}
+  .sec,.quality-sec,.ecosystem-sec{padding:4rem 1.5rem}
+  .quality-grid{grid-template-columns:1fr;gap:2.5rem}
+  .quality-pillars{grid-template-columns:1fr}
+  .eco-flow{grid-template-columns:1fr;gap:1rem}.eco-arrow{display:none}
+  .eco-strip{grid-template-columns:1fr 1fr;padding:2.5rem 1.5rem;margin-top:2rem}
+  .products{padding:4rem 1.5rem}
+  .preform-sections{grid-template-columns:1fr}
+  .bottle-grid{grid-template-columns:repeat(2,1fr)}
+  .why{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem}
+  .process{padding:4rem 1.5rem}.process-steps{grid-template-columns:1fr 1fr}.process-steps::before{display:none}
+  .contact-sec{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem}
+  .custom-banner{flex-direction:column;text-align:center}
+  footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="javascript:void(0)" onclick="scrollTo('home')" class="logo-mark">
+    <svg width="36" height="44" viewBox="0 0 70 90" fill="none">
+      <rect x="24" y="2" width="22" height="11" rx="4" fill="#2a7fa5"/>
+      <rect x="20" y="13" width="30" height="9" rx="2" fill="#1a5f7a"/>
+      <path d="M8 30Q8 22 35 22Q62 22 62 30L67 76Q67 88 35 88Q3 88 3 76Z" fill="none" stroke="#2a7fa5" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M17 55Q17 44 35 44Q53 44 53 55L50 76Q50 84 35 84Q20 84 20 76Z" fill="#d6edf5" opacity=".3"/>
+      <ellipse cx="35" cy="56" rx="13" ry="17" fill="#4caf7d" opacity=".9"/>
+      <path d="M35 39Q35 50 27 58Q35 70 43 58Q35 50 35 39Z" fill="#3a9a68"/>
+    </svg>
+    <div class="logo-text-wrap">
+      <span class="logo-the">THE</span>
+      <span class="logo-pure">PURE</span>
+      <span class="logo-plastic">PLASTIC</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="javascript:void(0)" onclick="scrollTo('products')">Products</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('quality')">Quality</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('why')">Why Us</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('process')">Process</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('contact')">Contact</a></li>
+  </ul>
+  <a class="nav-wa" href="https://wa.me/923312766542" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13.0 13.0 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    WhatsApp Us
+  </a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    
+    <h1>
+      <span class="t1">THE</span>
+      <span class="t2">PURE</span>
+      <span class="t3">PLASTIC</span>
+    </h1>
+    <p class="hero-sub">Premium PET preforms and bottles in recycled &amp; virgin grades — built to precision, supplied across Pakistan. Custom sizes always welcome.</p>
+    <div class="hero-btns">
+      <button onclick="scrollTo('products')" class="btn-primary">View Products</button>
+      <a href="https://wa.me/923312766542" target="_blank" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13.0 13.0 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Get a Quote
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hbottle">
+      <svg width="65" height="148" viewBox="0 0 65 148" fill="none"><rect x="22" y="2" width="21" height="10" rx="3" fill="#3a9dc7"/><rect x="20" y="12" width="25" height="8" rx="2" fill="#2a7fa5"/><path d="M8 28Q8 20 32 20Q56 20 56 28L60 128Q60 140 32 140Q4 140 4 128Z" stroke="#3a9dc7" stroke-width="4" fill="none"/><path d="M14 70Q14 60 32 60Q50 60 50 70L48 128Q48 136 32 136Q16 136 16 128Z" fill="#d6edf5" opacity=".2"/><ellipse cx="32" cy="90" rx="11" ry="14" fill="#4caf7d" opacity=".9"/><path d="M32 76Q32 86 25 93Q32 103 39 93Q32 86 32 76Z" fill="#3a9a68"/><ellipse cx="32" cy="140" rx="28" ry="4.5" fill="#2a7fa5" opacity=".4"/></svg>
+      <div class="hbottle-lbl">330ml<br>Recycled</div>
+    </div>
+    <div class="hbottle">
+      <svg width="82" height="186" viewBox="0 0 82 186" fill="none"><rect x="28" y="2" width="26" height="13" rx="4" fill="#3a9dc7"/><rect x="24" y="15" width="34" height="10" rx="3" fill="#2a7fa5"/><path d="M8 36Q8 26 41 26Q74 26 74 36L78 164Q78 178 41 178Q4 178 4 164Z" stroke="#3a9dc7" stroke-width="4.5" fill="none"/><path d="M15 90Q15 75 41 75Q67 75 67 90L64 164Q64 174 41 174Q18 174 18 164Z" fill="#d6edf5" opacity=".18"/><path d="M20 55Q18 110 20 150" stroke="rgba(255,255,255,.22)" stroke-width="6" stroke-linecap="round"/><ellipse cx="41" cy="116" rx="15" ry="20" fill="#4caf7d" opacity=".95"/><path d="M41 96Q41 108 32 117Q41 130 50 117Q41 108 41 96Z" fill="#3a9a68"/><text x="41" y="152" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.6)" font-weight="600" letter-spacing=".5">THE PURE PLASTIC</text><ellipse cx="41" cy="178" rx="37" ry="6" fill="#2a7fa5" opacity=".4"/></svg>
+      <div class="hbottle-lbl">1500ml<br>Pure PET</div>
+    </div>
+    <div class="hbottle">
+      <svg width="52" height="118" viewBox="0 0 52 118" fill="none"><rect x="17" y="2" width="18" height="9" rx="3" fill="#3a9dc7"/><rect x="15" y="11" width="22" height="7" rx="2" fill="#2a7fa5"/><path d="M6 24Q6 18 26 18Q46 18 46 24L43 103Q43 113 26 113Q9 113 9 103Z" stroke="#3a9dc7" stroke-width="3.5" fill="none"/><path d="M11 55Q11 48 26 48Q41 48 41 55L39 103Q39 110 26 110Q13 110 13 103Z" fill="#d6edf5" opacity=".2"/><ellipse cx="26" cy="72" rx="9" ry="12" fill="#4caf7d" opacity=".9"/><path d="M26 60Q26 69 20 75Q26 83 32 75Q26 69 26 60Z" fill="#3a9a68"/><ellipse cx="26" cy="113" rx="20" ry="4" fill="#2a7fa5" opacity=".4"/></svg>
+      <div class="hbottle-lbl">Preform<br>All Sizes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<div class="stats">
+  <div class="stat"><span class="stat-num">4+</span><span class="stat-lbl">Years Experience</span></div>
+  <div class="stat"><span class="stat-num">150+</span><span class="stat-lbl">Trusted Customers</span></div>
+  <div class="stat"><span class="stat-num">4M+</span><span class="stat-lbl">KG Preforms Sold</span></div>
+  <div class="stat"><span class="stat-num">8M+</span><span class="stat-lbl">Bottles Sold</span></div>
+</div>
+
+<!-- ══ QUALITY SECTION ══ -->
+<section class="quality-sec reveal" id="quality">
+  <span class="sec-tag">Our Standards</span>
+  <h2 class="sec-title">Quality at the <span>Core</span></h2>
+  <div class="quality-grid">
+    <div class="quality-text">
+      <h3>Built on precision. Trusted across Pakistan.</h3>
+      <p>Every preform and bottle that leaves our Hyderabad factory meets strict dimensional tolerances — from neck thread accuracy to wall thickness uniformity. <strong>Our PET grade selection</strong> (recycled or virgin) is driven by your application, not convenience.</p>
+      <p>We use <strong>food-grade certified raw materials</strong> with full traceability, whether you're packaging drinking water, beverages, or consumer goods. Quality checks happen at intake, during moulding, and before dispatch — not just at the end.</p>
+      <p>The result: preforms that blow cleanly, bottles that seal reliably, and a supply partner you can build your production line around.</p>
+      <div class="quality-badges">
+        <span class="qbadge">✓ Food-Grade PET</span>
+        <span class="qbadge">✓ Dimensional Accuracy</span>
+        <span class="qbadge green">♻ Recycled Grade Available</span>
+        <span class="qbadge green">🌿 Virgin Grade Available</span>
+        <span class="qbadge">✓ Batch Traceability</span>
+        <span class="qbadge">✓ Custom Specifications</span>
+      </div>
+    </div>
+    <div class="quality-pillars">
+      <div class="qpillar eco">
+        <div class="qpillar-icon">♻️</div>
+        <h4>Eco-Friendly</h4>
+        <p>Our recycled PET grade gives post-consumer plastic a clean second life. Same food-safe performance, lower environmental footprint — a genuine green choice for your supply chain.</p>
+      </div>
+      <div class="qpillar prec">
+        <div class="qpillar-icon">🎯</div>
+        <h4>Precision Made</h4>
+        <p>Tight tolerances on every run. Neck threads, body weight, and wall thickness are controlled to specification — so your preforms blow reliably in any machine, first time.</p>
+      </div>
+      <div class="qpillar bulk">
+        <div class="qpillar-icon">📦</div>
+        <h4>Bulk Supply</h4>
+        <p>We're built for volume. From a few thousand units to full container loads, we scale production to meet your schedule without compromising on consistency or delivery timing.</p>
+      </div>
+      <div class="qpillar cert">
+        <div class="qpillar-icon">🏅</div>
+        <h4>Certified Quality</h4>
+        <p>All products manufactured from certified food-grade raw materials. Full batch records maintained for every production run — giving you the documentation your buyers need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ECOSYSTEM SECTION ══ -->
+<section class="ecosystem-sec reveal">
+  <div class="eco-intro">
+    <span class="sec-tag">The Bottle Lifecycle</span>
+    <h2 class="sec-title">The Complete <span>Ecosystem</span></h2>
+    <p>We sit at the heart of the PET packaging chain — from raw resin to finished bottle. Understanding the full journey means we can advise on the right preform weight, neck size, and grade for your exact end product and blow-moulding setup.</p>
+  </div>
+
+  <div class="eco-flow">
+    <div class="eco-node">
+      <div class="eco-icon">🌿</div>
+      <div class="eco-label">PET Resin</div>
+      <div class="eco-desc">Virgin or recycled food-grade pellets sourced from certified suppliers</div>
+    </div>
+    <div class="eco-arrow">→</div>
+    <div class="eco-node">
+      <div class="eco-icon">⚙️</div>
+      <div class="eco-label">Injection Moulding</div>
+      <div class="eco-desc">Precision moulding into preforms with controlled weight &amp; neck finish</div>
+    </div>
+    <div class="eco-arrow">→</div>
+    <div class="eco-node center-node">
+      <div class="eco-icon">🏭</div>
+      <div class="eco-label">The Pure Plastic</div>
+      <div class="eco-desc">Your manufacturing partner — preforms &amp; bottles, custom or standard</div>
+    </div>
+    <div class="eco-arrow">→</div>
+    <div class="eco-node">
+      <div class="eco-icon">💨</div>
+      <div class="eco-label">Blow Moulding</div>
+      <div class="eco-desc">Your preforms transformed into final bottle shape at your facility</div>
+    </div>
+    <div class="eco-arrow">→</div>
+    <div class="eco-node">
+      <div class="eco-icon">🛒</div>
+      <div class="eco-label">End Product</div>
+      <div class="eco-desc">Filled, capped and shelf-ready — water, beverages, consumer goods</div>
+    </div>
+  </div>
+
+  <!-- Eco-Friendly strip -->
+  <div class="eco-strip">
+    <div class="eco-pill">
+      <div class="eco-pill-icon">♻️</div>
+      <h4>Eco-Friendly</h4>
+      <p>Recycled PET cuts virgin plastic demand and reduces carbon footprint — without sacrificing food-grade performance or clarity.</p>
+    </div>
+    <div class="eco-pill">
+      <div class="eco-pill-icon">🎯</div>
+      <h4>Precision Made</h4>
+      <p>Every preform exits our machines within tight dimensional tolerances — consistent neck threads, uniform wall thickness, reliable blow results.</p>
+    </div>
+    <div class="eco-pill">
+      <div class="eco-pill-icon">📦</div>
+      <h4>Bulk Supply</h4>
+      <p>Small MOQ for trials, full container loads for production — we scale to your volume without changing lead times or quality standards.</p>
+    </div>
+    <div class="eco-pill">
+      <div class="eco-pill-icon">🏅</div>
+      <h4>Certified Quality</h4>
+      <p>Food-grade certified raw materials. Batch traceability records. Every order backed by documentation your buyers and auditors can rely on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCTS ══ -->
+<section class="sec products reveal" id="products">
+  <div class="prod-intro">
+    <div>
+      <span class="sec-tag">Our Products</span>
+      <h2 class="sec-title">Preforms &amp; <span>Bottles</span></h2>
+    </div>
+    <p>All products available in <strong>recycled</strong> or <strong>pure virgin PET</strong>. Custom specifications and bulk orders welcome — contact us on WhatsApp for fast pricing.</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="switchTab('preforms',this)">PET Preforms</button>
+    <button class="tab" onclick="switchTab('bottles',this)">Bottles</button>
+    <button class="tab" onclick="switchTab('trading-tab',this)">Trading Items</button>
+  </div>
+
+  <!-- PREFORMS -->
+  <div id="preforms" class="tab-content active">
+    <div class="preform-sections">
+      <div class="pf-group">
+        <div class="pf-group-hd">30mm Neck — General Range <span class="badge">9 SKUs</span></div>
+        <table class="pf-table">
+          <thead><tr><th>Weight</th><th>Neck Type</th><th>Application</th></tr></thead>
+          <tbody>
+            <tr><td><strong>9g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>Small water / mineral</td></tr>
+            <tr><td><strong>10.3g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>Disposable bottles</td></tr>
+            <tr><td><strong>10.5g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>Disposable bottles</td></tr>
+            <tr><td><strong>12g</strong></td><td><span class="pf-tag full">Full Neck</span></td><td>General purpose</td></tr>
+            <tr><td><strong>15g</strong></td><td><span class="pf-tag full">Full Neck</span></td><td>330ml – 500ml</td></tr>
+            <tr><td><strong>20g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>Mid-size bottles</td></tr>
+            <tr><td><strong>22.5g</strong></td><td><span class="pf-tag full">Full Neck</span></td><td>Mid-size bottles</td></tr>
+            <tr><td><strong>25g</strong></td><td><span class="pf-tag full">Full Neck</span></td><td>500ml – 750ml</td></tr>
+            <tr><td><strong>30g</strong></td><td><span class="pf-tag full">Full Neck</span></td><td>1L+ containers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        <div class="pf-group">
+          <div class="pf-group-hd">28mm Neck — Beverages Range <span class="badge">5 SKUs</span></div>
+          <table class="pf-table">
+            <thead><tr><th>Weight</th><th>Neck Type</th><th>Application</th></tr></thead>
+            <tbody>
+              <tr><td><strong>15g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>Small beverage</td></tr>
+              <tr><td><strong>17g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>330ml beverages</td></tr>
+              <tr><td><strong>22g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>500ml beverages</td></tr>
+              <tr><td><strong>35g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>1L beverages</td></tr>
+              <tr><td><strong>42g</strong></td><td><span class="pf-tag short">Short Neck</span></td><td>1.5L beverages</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pf-group">
+          <div class="pf-group-hd">48mm Neck — Wide Mouth <span class="badge">1 SKU</span></div>
+          <table class="pf-table">
+            <thead><tr><th>Weight</th><th>Neck Type</th><th>Application</th></tr></thead>
+            <tbody>
+              <tr><td><strong>55 / 60g</strong></td><td><span class="pf-tag full">Wide Mouth</span></td><td>Handle caps · large containers</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="custom-banner">
+      <div>
+        <h3>Need a Custom Preform?</h3>
+        <p>Any weight, any neck size, any resin grade. We manufacture custom preforms to your exact specification — reach out with your requirements.</p>
+      </div>
+      <a href="https://wa.me/923312766542?text=Hi%2C%20I%20need%20a%20custom%20preform%20quote." target="_blank" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13.0 13.0 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Request Custom Preform
+      </a>
+    </div>
+  </div>
+
+  <!-- BOTTLES -->
+  <div id="bottles" class="tab-content">
+    <p style="font-size:.9rem;color:var(--gray-mid);margin-bottom:1.5rem;font-weight:400">
+      We produce PET bottles across the full range from <strong style="color:var(--blue-dark)">10 ml to 8,000 ml</strong> — in recycled or pure virgin PET. Select standard sizes shown below; any custom capacity within this range is available on request.
+    </p>
+    <div class="bottle-grid">
+      <div class="bottle-card"><div class="bottle-vol">10–50</div><div class="bottle-unit">millilitres · mini range</div><div class="bottle-types"><div class="btype">Recycled PET</div><div class="btype">Pure Virgin PET</div></div></div>
+      <div class="bottle-card"><div class="bottle-vol">100–250</div><div class="bottle-unit">millilitres</div><div class="bottle-types"><div class="btype">Recycled PET</div><div class="btype">Pure Virgin PET</div></div></div>
+      <div class="bottle-card"><div class="bottle-vol">330</div><div class="bottle-unit">millilitres</div><div class="bottle-types"><div class="btype">Recycled PET</div><div class="btype">Pure Virgin PET</div></div></div>
+      <div class="bottle-card"><div class="bottle-vol">500</div><div class="bottle-unit">millilitres</div><div class="bottle-types"><div class="btype">Recycled PET</div><div class="btype">Pure Virgin PET</div></div></div>
+      <div class="bottle-card"><div class="bottle-vol">1000</div><div class="bottle-unit">millilitres · 1 litre</div><div class="bottle-types"><div class="btype">Recycled PET</div><div class="btype">Pure Virgin PET</div></div></div>
+      <div class="bottle-card"><div class="bottle-vol">1500</div><div class="bottle-unit">millilitres</div><div class="bottle-types"><div class="btype">Recycled PET</div><div class="btype">Pure Virgin PET</div></div></div>
+      <div class="bottle-card"><div class="bottle-vol">5–6</div><div class="bottle-unit">litres · gallon range</div><div class="bottle-types"><div class="btype">Recycled PET</div><div class="btype">Pure Virgin PET</div></div></div>
+      <div class="bottle-card"><div class="bottle-vol">8000</div><div class="bottle-unit">millilitres · 8 litres max</div><div class="bottle-types"><div class="btype">Recycled PET</div><div class="btype">Pure Virgin PET</div></div></div>
+    </div>
+    <div class="custom-banner" style="margin-top:2rem">
+      <div>
+        <h3>Custom Bottle Size?</h3>
+        <p>Any capacity from 10 ml to 8,000 ml. Custom shapes, neck sizes, and grades all available — reach out with your specifications.</p>
+      </div>
+      <a href="https://wa.me/923312766542?text=Hi%2C%20I%20need%20a%20custom%20bottle%20quote." target="_blank" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13.0 13.0 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Request Custom Bottle
+      </a>
+    </div>
+  </div>
+
+  <!-- TRADING ITEMS -->
+  <div id="trading-tab" class="tab-content">
+    <p style="font-size:.9rem;color:var(--gray-mid);margin-bottom:2rem;font-weight:400">
+      Alongside our manufactured products, we supply a range of <strong style="color:var(--blue-dark)">trading items</strong> — caps and closures for all common neck sizes, PC19 letter-grade resin, and more. Contact us for current stock and pricing.
+    </p>
+    <div class="bottle-grid" style="grid-template-columns:repeat(5,1fr)">
+
+      <div class="bottle-card">
+        <div class="bottle-vol" style="font-size:1.6rem;line-height:1.2;margin-bottom:.2rem">PC 19</div>
+        <div class="bottle-unit">Letter Grade Resin</div>
+        <div class="bottle-types" style="text-align:left;margin-top:.8rem">
+          <p style="font-size:.78rem;color:var(--gray-mid);line-height:1.65;font-weight:400">PC19 letter-grade PET resin — high clarity, consistent IV for reliable preform production. Available in bulk supply.</p>
+        </div>
+        <div style="margin-top:1rem"><span class="pf-tag full">Raw Material</span></div>
+      </div>
+
+      <div class="bottle-card">
+        <div class="bottle-vol" style="font-size:2rem;line-height:1.2;margin-bottom:.2rem">30mm</div>
+        <div class="bottle-unit">Short Neck Caps</div>
+        <div class="bottle-types" style="text-align:left;margin-top:.8rem">
+          <p style="font-size:.78rem;color:var(--gray-mid);line-height:1.65;font-weight:400">Standard 30mm short-neck closures compatible with our 30mm short-neck preform range.</p>
+        </div>
+        <div style="margin-top:1rem"><span class="pf-tag short">Cap &amp; Closure</span></div>
+      </div>
+
+      <div class="bottle-card">
+        <div class="bottle-vol" style="font-size:2rem;line-height:1.2;margin-bottom:.2rem">30mm</div>
+        <div class="bottle-unit">Full Neck Caps</div>
+        <div class="bottle-types" style="text-align:left;margin-top:.8rem">
+          <p style="font-size:.78rem;color:var(--gray-mid);line-height:1.65;font-weight:400">30mm full-neck closures for use with full-neck preform range — secure seal, available in multiple colours.</p>
+        </div>
+        <div style="margin-top:1rem"><span class="pf-tag full">Cap &amp; Closure</span></div>
+      </div>
+
+      <div class="bottle-card">
+        <div class="bottle-vol" style="font-size:2rem;line-height:1.2;margin-bottom:.2rem">28mm</div>
+        <div class="bottle-unit">Short Neck Caps</div>
+        <div class="bottle-types" style="text-align:left;margin-top:.8rem">
+          <p style="font-size:.78rem;color:var(--gray-mid);line-height:1.65;font-weight:400">28mm short-neck caps — the standard for beverage bottles. Compatible with all our 28mm preform SKUs and most blow-moulded beverage lines.</p>
+        </div>
+        <div style="margin-top:1rem"><span class="pf-tag short">Cap &amp; Closure</span></div>
+      </div>
+
+      <div class="bottle-card">
+        <div class="bottle-vol" style="font-size:2rem;line-height:1.2;margin-bottom:.2rem">28mm</div>
+        <div class="bottle-unit">Full Neck Caps</div>
+        <div class="bottle-types" style="text-align:left;margin-top:.8rem">
+          <p style="font-size:.78rem;color:var(--gray-mid);line-height:1.65;font-weight:400">28mm full-neck caps — secure thread engagement for full-neck preform range. Available in multiple colours.</p>
+        </div>
+        <div style="margin-top:1rem"><span class="pf-tag full">Cap &amp; Closure</span></div>
+      </div>
+
+    </div>
+    <div class="custom-banner" style="margin-top:2rem">
+      <div>
+        <h3>Need Trading Items?</h3>
+        <p>Ask about current stock, available colours, and bulk pricing for any of our caps, closures, or resin grades.</p>
+      </div>
+      <a href="https://wa.me/923312766542?text=Hi%2C%20I%20need%20pricing%20on%20trading%20items%20(caps%20%2F%20resin)." target="_blank" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13.0 13.0 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Enquire on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section class="why reveal" id="why">
+  <div>
+    <span class="sec-tag">Why Choose Us</span>
+    <h2 class="sec-title">Quality You<br>Can <span style="color:var(--green)">Trust</span></h2>
+    <p class="why-body">Based in the Industrial Area of Hyderabad, we manufacture PET preforms and bottles with strict quality control — supplying businesses across Pakistan with both recycled and virgin-grade products at competitive prices. We're not just a supplier; we're a production partner.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-ico">🏭</div>
+      <h4>Local Manufacturing</h4>
+      <p>Our Hyderabad factory means shorter lead times, lower freight costs, and direct supply relationships. No middlemen, no import delays — just fast, reliable production from our floor to yours.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-ico">♻️</div>
+      <h4>Eco-Friendly Options</h4>
+      <p>Our recycled PET grade gives post-consumer plastic a clean second life — food-safe, fully functional, and lower-impact. For brands that want sustainable packaging without sacrificing performance.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-ico">🎯</div>
+      <h4>Precision Made</h4>
+      <p>Injection-moulded preforms with tight tolerances on neck size, body weight, and wall thickness. Engineered to work first time in your blow machine — every batch, every time.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-ico">🚚</div>
+      <h4>Bulk Supply · Nationwide</h4>
+      <p>We handle large production volumes and ship to Karachi, Lahore, Islamabad, and every city in between — reliably and on schedule. Built for businesses that can't afford supply disruptions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section class="sec process reveal" id="process">
+  <span class="sec-tag">How It Works</span>
+  <h2 class="sec-title">Simple <span>Process</span></h2>
+  <div class="process-steps">
+    <div class="step"><div class="step-n">01</div><h3>WhatsApp Us</h3><p>Send your requirements — size, weight, quantity, grade (recycled or pure), and neck type. We respond fast.</p></div>
+    <div class="step"><div class="step-n">02</div><h3>Quote &amp; Sample</h3><p>We send a competitive quote quickly. Samples available for custom orders before full production begins.</p></div>
+    <div class="step"><div class="step-n">03</div><h3>Production</h3><p>Full-scale manufacturing at our Hyderabad facility with quality checks at every stage of the process.</p></div>
+    <div class="step"><div class="step-n">04</div><h3>Delivery</h3><p>We ship to your doorstep anywhere in Pakistan. Bulk orders handled efficiently and on schedule.</p></div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact-sec reveal" id="contact">
+  <div class="contact-info">
+    <span class="sec-tag">Contact Us</span>
+    <h2 class="sec-title">Let's <span>Talk</span></h2>
+    <p>We're on WhatsApp for quotes, product questions, and custom orders. Message us anytime — we respond fast.</p>
+    <div class="info-row">
+      <div class="info-ico">📍</div>
+      <div><strong>Factory Address</strong><span>S-101, Small Industrial SITE Area, Hyderabad, Sindh, Pakistan</span></div>
+    </div>
+    <div class="info-row">
+      <div class="info-ico">🚚</div>
+      <div><strong>Supply Coverage</strong><span>All across Pakistan</span></div>
+    </div>
+    <div class="info-row">
+      <div class="info-ico">📦</div>
+      <div><strong>Products</strong><span>PET Preforms · Recycled Bottles · Pure PET Bottles</span></div>
+    </div>
+    <div class="info-row">
+      <div class="info-ico">⚙️</div>
+      <div><strong>Custom Orders</strong><span>Custom preforms &amp; bottles available on request</span></div>
+    </div>
+  </div>
+
+  <!-- WA Box — number hidden behind icon, revealed on hover -->
+  <div class="wa-box">
+    <h3>Chat on WhatsApp</h3>
+    <p>Hover the icon to reveal our number, or tap the button below to open a direct chat with our team — for pricing, stock, or custom requirements.</p>
+
+    <div class="wa-icon-wrap">
+      <div class="wa-icon-circle">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13.0 13.0 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      </div>
+      <div class="wa-num-reveal">0331 2766542</div>
+    </div>
+
+    <p class="wa-hint">Hover the icon above to reveal our number</p>
+
+    <a href="https://wa.me/923312766542?text=Hi%2C%20I'm%20interested%20in%20your%20PET%20preforms%20%2F%20bottles.%20Can%20you%20share%20pricing%3F" target="_blank" class="btn-wa-big">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13.0 13.0 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Start WhatsApp Chat
+    </a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="javascript:void(0)" onclick="scrollTo('home')" class="logo-mark footer-logo">
+    <svg width="28" height="34" viewBox="0 0 70 90" fill="none"><rect x="24" y="2" width="22" height="11" rx="4" fill="#3a9dc7"/><rect x="20" y="13" width="30" height="9" rx="2" fill="#2a7fa5"/><path d="M8 30Q8 22 35 22Q62 22 62 30L67 76Q67 88 35 88Q3 88 3 76Z" fill="none" stroke="#3a9dc7" stroke-width="5"/><ellipse cx="35" cy="56" rx="13" ry="17" fill="#4caf7d" opacity=".85"/><path d="M35 39Q35 50 27 58Q35 70 43 58Q35 50 35 39Z" fill="#3a9a68"/></svg>
+    <div class="logo-text-wrap">
+      <span class="logo-the">THE</span>
+      <span class="logo-pure">PURE</span>
+      <span class="logo-plastic">PLASTIC</span>
+    </div>
+  </a>
+  <p>© 2025 The Pure Plastic · Hyderabad, Pakistan</p>
+  <p>PET Preforms · Recycled &amp; Pure Bottles · Nationwide Supply</p>
+  <p style="font-size:.7rem;color:rgba(255,255,255,.35);margin-top:.4rem;letter-spacing:.04em">📍 S-101, Small Industrial SITE Area, Hyderabad, Sindh, Pakistan</p>
+</footer>
+
+<script>
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    const offset = 72;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+}
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, {threshold: 0.08});
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
